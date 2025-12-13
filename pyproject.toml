@@ -1,0 +1,41 @@
+[build-system]
+requires = ["scikit-build-core>=0.5.0", "pybind11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "fracpy"
+version = "0.1.0"
+description = "High-performance Fractional Calculus library (C++ Accelerated)"
+readme = "README.md"
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C++",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Development Status :: 3 - Alpha",
+]
+dependencies = [
+    "numpy>=1.20",
+    "sympy",
+]
+
+[project.optional-dependencies]
+viz = [
+    "matplotlib>=3.0.0",
+]
+
+[tool.scikit-build]
+# Specifies the Python package directory to include in the wheel
+wheel.packages = ["src/fracpy"]
+cmake.verbose = true
+logging.level = "INFO"
+
+[tool.scikit-build.cmake.define]
+# Force Release build to ensure optimizations (-O3) are enabled
+CMAKE_BUILD_TYPE = "Release"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "matplotlib>=3.0.0",
+]
